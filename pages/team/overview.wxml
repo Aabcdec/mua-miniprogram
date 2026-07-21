@@ -1,0 +1,81 @@
+<view class="page">
+  <view class="hero">
+    <view class="title">{{teamName || '团队看板'}}</view>
+    <view class="sub">{{date}} · 饱和度 {{saturation}}%</view>
+  </view>
+
+  <view class="card">
+    <view class="stat-row">
+      <view class="stat">
+        <view class="num">{{booked}}</view>
+        <view class="lbl">已约</view>
+      </view>
+      <view class="stat">
+        <view class="num">{{capacity}}</view>
+        <view class="lbl">容量</view>
+      </view>
+      <view class="stat">
+        <view class="num">{{bookingOpen ? '开放' : '已满'}}</view>
+        <view class="lbl">预约</view>
+      </view>
+    </view>
+    <view class="bar-wrap">
+      <view class="bar" style="width: {{saturation > 100 ? 100 : saturation}}%"></view>
+    </view>
+  </view>
+
+  <view class="card dispatch-card" wx:if="{{isBoss}}">
+    <picker mode="selector" range="{{strategyLabels}}" value="{{strategyIndex}}" bindchange="onStrategyChange">
+      <view class="field-row">
+        <text class="field-k">派单策略</text>
+        <text class="field-v">{{strategyLabels[strategyIndex]}} ›</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="card dispatch-card" bindtap="goDispatch">
+    <view class="field-row">
+      <text class="field-k">待派单池</text>
+      <text class="field-v link">{{pendingCount}} 单 ›</text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{isBoss && monitor}}">
+    <view class="section-mini">今日派单监控</view>
+    <view class="monitor-row">
+      <view class="m-stat"><view class="m-num">{{monitor.totalAssigned || 0}}</view><view class="m-lbl">总派单</view></view>
+      <view class="m-stat"><view class="m-num">{{monitor.autoAssigned || 0}}</view><view class="m-lbl">自动</view></view>
+      <view class="m-stat"><view class="m-num">{{monitor.manualAssigned || 0}}</view><view class="m-lbl">手动</view></view>
+      <view class="m-stat"><view class="m-num">{{monitor.grabAssigned || 0}}</view><view class="m-lbl">抢单</view></view>
+    </view>
+    <view class="monitor-sub">拒单 {{monitor.rejectedCount || 0}} · 改派 {{monitor.reassignCount || 0}}</view>
+  </view>
+
+  <view class="section-head">
+    <text>成员档期</text>
+    <text class="link" bindtap="goMembers">全部成员 ›</text>
+  </view>
+  <view class="member" wx:for="{{members}}" wx:key="muaId">
+    <view class="m-name">{{item.muaName}} · {{item.roleLabel}}</view>
+    <view class="m-sub">已约 {{item.booked}}/{{item.dailyMax}} · 空闲 {{item.free}}</view>
+  </view>
+  <view class="empty" wx:if="{{!members.length && !loadError}}">暂无成员数据</view>
+  <view class="empty err" wx:if="{{loadError}}">{{loadError}}</view>
+
+  <view class="section-head" style="margin-top:32rpx">换休</view>
+  <view class="card form">
+    <picker mode="date" value="{{date}}" bindchange="onDateChange">
+      <view class="field">看板日期：{{date}}</view>
+    </picker>
+    <picker mode="selector" range="{{memberNames}}" value="{{fromIndex}}" bindchange="onFromChange">
+      <view class="field">休息方：{{memberNames[fromIndex] || '选择'}}</view>
+    </picker>
+    <picker mode="selector" range="{{memberNames}}" value="{{toIndex}}" bindchange="onToChange">
+      <view class="field">顶班方：{{memberNames[toIndex] || '选择'}}</view>
+    </picker>
+    <picker mode="date" value="{{swapDate}}" bindchange="onSwapDateChange">
+      <view class="field">换休日期：{{swapDate}}</view>
+    </picker>
+    <button class="btn" bindtap="doSwap">确认换休</button>
+  </view>
+</view>

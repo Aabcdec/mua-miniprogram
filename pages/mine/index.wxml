@@ -1,10 +1,52 @@
 <view class="page">
   <view class="profile">
-    <view class="name">林小妆</view>
-    <view class="sub">化妆师 · {{muaId}}</view>
+    <view class="name">{{muaName}}</view>
+    <view class="sub">{{roleLabel}} · {{muaId}} · {{teamId}}</view>
   </view>
 
-  <view class="section-title">核心工具区</view>
+  <view class="section-title">V2.0 管理</view>
+  <view class="tool" bindtap="goTeam">
+    <text class="emoji">👥</text>
+    <view class="tool-main">
+      <view class="tool-title">团队看板</view>
+      <view class="tool-desc">饱和度 · 成员档期 · 换休</view>
+    </view>
+    <text class="arrow">›</text>
+  </view>
+  <view class="tool" bindtap="goDispatch" wx:if="{{showDispatch}}" style="margin-top:16rpx">
+    <text class="emoji">📦</text>
+    <view class="tool-main">
+      <view class="tool-title">派单池</view>
+      <view class="tool-desc">待派单 · 抢单 · 手动指派</view>
+    </view>
+    <text class="arrow">›</text>
+  </view>
+  <view class="tool" bindtap="goWallet" wx:if="{{showWallet}}" style="margin-top:16rpx">
+    <text class="emoji">💰</text>
+    <view class="tool-main">
+      <view class="tool-title">我的钱包</view>
+      <view class="tool-desc">余额 · 绑卡 · 提现</view>
+    </view>
+    <text class="arrow">›</text>
+  </view>
+  <view class="tool" bindtap="goComplaints" style="margin-top:16rpx">
+    <text class="emoji">📋</text>
+    <view class="tool-main">
+      <view class="tool-title">投诉工单</view>
+      <view class="tool-desc">工单处理 · 低分申诉</view>
+    </view>
+    <text class="arrow">›</text>
+  </view>
+  <view class="tool" bindtap="goPortfolio" style="margin-top:16rpx">
+    <text class="emoji">🖼️</text>
+    <view class="tool-main">
+      <view class="tool-title">作品审核</view>
+      <view class="tool-desc">客户晒图授权 · 通过/拒绝</view>
+    </view>
+    <text class="arrow">›</text>
+  </view>
+
+  <view class="section-title" style="margin-top:40rpx">核心工具区</view>
   <view class="tool" bindtap="goPoster">
     <text class="emoji">📱</text>
     <view class="tool-main">

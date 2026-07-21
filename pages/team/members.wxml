@@ -1,0 +1,15 @@
+<view class="page">
+  <view class="hero">
+    <view class="title">{{teamName}}</view>
+    <view class="sub">共 {{members.length}} 人</view>
+  </view>
+  <view class="member" wx:for="{{members}}" wx:key="muaId">
+    <view class="row">
+      <view class="name">{{item.muaName}}</view>
+      <view class="role">{{item.roleLabel}}</view>
+    </view>
+    <view class="meta">⭐ {{item.rating || '--'}} · 服务 {{item.serviceCount || 0}}+ · {{item.muaId}}</view>
+  </view>
+  <view class="empty" wx:if="{{loadError}}">{{loadError}}</view>
+  <view class="empty" wx:elif="{{!members.length}}">暂无成员</view>
+</view>

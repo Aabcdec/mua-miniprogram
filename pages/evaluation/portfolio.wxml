@@ -1,0 +1,16 @@
+<view class="page">
+  <view class="section-title">待审核客片</view>
+  <view class="item" wx:for="{{list}}" wx:key="id">
+    <image class="thumb" src="{{item.imageUrl}}" mode="aspectFill" />
+    <view class="info">
+      <view class="meta">{{item.muaId}} · 评价#{{item.evalId}}</view>
+      <view class="status">{{item.status}}</view>
+      <view class="actions" wx:if="{{item.status === 'pending'}}">
+        <button size="mini" class="ok" data-id="{{item.id}}" data-approve="1" bindtap="review">通过</button>
+        <button size="mini" class="no" data-id="{{item.id}}" data-approve="0" bindtap="review">拒绝</button>
+      </view>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{!list.length && !loadError}}">暂无待审核作品</view>
+  <view class="empty err" wx:if="{{loadError}}">{{loadError}}</view>
+</view>

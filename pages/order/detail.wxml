@@ -1,0 +1,48 @@
+<view class="page">
+  <view class="loading" wx:if="{{loading}}">加载中…</view>
+  <view class="error" wx:elif="{{error}}">{{error}}</view>
+
+  <block wx:elif="{{order}}">
+    <view class="hero">
+      <view class="status">{{order.statusLabel}}</view>
+      <view class="title">{{order.makeupName || order.templateId}}</view>
+      <view class="sub">{{order.bookingDate}} {{order.bookingTime}}</view>
+    </view>
+
+    <view class="card">
+      <view class="row"><text class="k">客户</text><text class="v">{{order.customerName}}</text></view>
+      <view class="row"><text class="k">手机</text><text class="v">{{order.phone || '-'}}</text></view>
+      <view class="row"><text class="k">地址</text><text class="v">{{order.address || '-'}}</text></view>
+      <view class="row"><text class="k">备注</text><text class="v">{{order.skinRemarks || '无'}}</text></view>
+    </view>
+
+    <view class="card">
+      <view class="row"><text class="k">派单状态</text><text class="v">{{order.assignStatusLabel}}</text></view>
+      <view class="row" wx:if="{{order.assignedMuaId}}"><text class="k">化妆师</text><text class="v">{{order.assignedMuaId}}</text></view>
+      <view class="row"><text class="k">服务费</text><text class="v">¥{{order.serviceFee}}</text></view>
+      <view class="row"><text class="k">已付</text><text class="v">¥{{order.paidAmount}}</text></view>
+      <view class="row" wx:if="{{order.balanceDue > 0}}"><text class="k">尾款</text><text class="v">¥{{order.balanceDue}}</text></view>
+      <view class="row"><text class="k">结算</text><text class="v">{{order.settleStatus || '-'}}</text></view>
+      <view class="row"><text class="k">订单号</text><text class="v small">{{order.orderId}}</text></view>
+    </view>
+
+    <view class="card" wx:if="{{order.verifyCode}}">
+      <view class="row">
+        <text class="k">核销码</text>
+        <text class="v code" bindtap="onCopyCode">{{order.verifyCode}}（点复制）</text>
+      </view>
+    </view>
+
+    <view class="actions">
+      <button wx:if="{{order.canAccept}}" class="btn" bindtap="onAccept">接单</button>
+      <button wx:if="{{order.canAccept}}" class="btn outline" bindtap="onReject">拒单</button>
+      <button wx:if="{{order.canGrab}}" class="btn accent" bindtap="onGrab">抢单</button>
+      <button wx:if="{{order.status === 'departed'}}" class="btn" bindtap="onInService">开始服务</button>
+      <button
+        wx:if="{{!order.completed && order.status !== 'cancelled'}}"
+        class="btn"
+        bindtap="onComplete"
+      >标记服务完成</button>
+    </view>
+  </block>
+</view>

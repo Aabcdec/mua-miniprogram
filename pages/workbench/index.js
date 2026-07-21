@@ -95,6 +95,9 @@ Page({
     wx.showNavigationBarLoading();
     return api.getWorkbenchToday(muaId, date)
       .then((data) => {
+        const orders = (data.orders || []).map((o) => Object.assign({}, o, {
+          completed: !!o.completed || o.status === 'completed' || o.status === 'done'
+        }));
         this.setData({
           muaName: data.muaName || muaId,
           date: data.date || date,
@@ -103,7 +106,7 @@ Page({
           packingStatus: data.packingStatus || 'pending',
           packingReady: !!data.packingReady,
           hasUnconfirmed: !!data.hasUnconfirmed,
-          orders: data.orders || [],
+          orders,
           loadError: ''
         });
       })
@@ -182,6 +185,7 @@ Page({
         const pending = s.status === 'pending_payment';
         const mins = Math.ceil((s.countdownSeconds || 0) / 60);
         return {
+          orderId: s.orderId || '',
           timeRange: s.timeRange || s.time,
           status: s.status,
           cls: pending ? 'slot-pending' : 'slot-booked',
@@ -191,6 +195,15 @@ Page({
           sub: (s.address || '').slice(0, 20)
         };
       });
+  },
+
+  goOrderDetail(e) {
+    const id = e.currentTarget.dataset.id;
+    if (!id) {
+      wx.showToast({ title: '暂无订单号', icon: 'none' });
+      return;
+    }
+    wx.navigateTo({ url: '/pages/order/detail?orderId=' + id });
   },
 
   switchMode(e) {
@@ -363,5 +376,42 @@ Page({
 
   goScheduleSettings() {
     wx.navigateTo({ url: '/pages/schedule/settings' });
+  },
+
+  onCompleteOrder(e) {
+    const orderId = e.currentTarget.dataset.id;
+    if (!orderId) return;
+    const orders = this.data.orders.map((o) => {
+      if (o.orderId === orderId) return Object.assign({}, o, { completing: true });
+      return o;
+    });
+    this.setData({ orders });
+    api.completeOrder(orderId)
+      .then((data) => {
+        wx.showModal({
+          title: '服务已完成',
+          content: '核销码：' + (data.verifyCode || '--') + '\n请告知客户用于评价',
+          showCancel: false
+        });
+        const updated = this.data.orders.map((o) => {
+          if (o.orderId === orderId) {
+            return Object.assign({}, o, {
+              completed: true,
+              completing: false,
+              verifyCode: data.verifyCode
+            });
+          }
+          return o;
+        });
+        this.setData({ orders: updated });
+      })
+      .catch((err) => {
+        const reset = this.data.orders.map((o) => {
+          if (o.orderId === orderId) return Object.assign({}, o, { completing: false });
+          return o;
+        });
+        this.setData({ orders: reset });
+        wx.showToast({ title: (err && err.message) || '操作失败', icon: 'none' });
+      });
   }
 });

@@ -1,0 +1,44 @@
+<view class="page">
+  <block wx:if="{{isAssistant}}">
+    <view class="blocked">
+      <view class="blocked-title">助理账号</view>
+      <view class="blocked-sub">无权访问财务与钱包功能</view>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="hero">
+      <view class="lbl">可提现</view>
+      <view class="amt">¥{{available}}</view>
+      <view class="sub">待结算 ¥{{pending}} · 冻结 ¥{{frozen}}</view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">绑定银行卡</view>
+      <view class="hint" wx:if="{{realName}}">已绑定：{{realName}} {{bankCardNo}}</view>
+      <input class="input" placeholder="真实姓名" value="{{bindName}}" bindinput="onBindName" />
+      <input class="input" placeholder="银行卡号" type="number" value="{{bindCard}}" bindinput="onBindCard" />
+      <button class="btn" bindtap="doBind">保存绑定</button>
+    </view>
+
+    <view class="card">
+      <view class="section-title">申请提现</view>
+      <input class="input" placeholder="金额（≥100）" type="digit" value="{{withdrawAmount}}" bindinput="onWithdrawAmount" />
+      <button class="btn" bindtap="doWithdraw">提交提现</button>
+    </view>
+
+    <block wx:if="{{isBoss}}">
+      <view class="section-title" style="margin:24rpx 0 16rpx">团队提现审核</view>
+      <view class="item" wx:for="{{withdrawList}}" wx:key="reqId">
+        <view class="item-main">¥{{item.amount}} · {{item.realName || item.userId}}</view>
+        <view class="item-sub">{{item.status}} · {{item.createdAt}}</view>
+        <view class="actions" wx:if="{{item.status === 'pending'}}">
+          <button size="mini" class="ok" data-id="{{item.reqId}}" data-approve="1" bindtap="reviewWithdraw">通过</button>
+          <button size="mini" class="no" data-id="{{item.reqId}}" data-approve="0" bindtap="reviewWithdraw">拒绝</button>
+        </view>
+      </view>
+      <view class="empty" wx:if="{{!withdrawList.length}}">暂无待审核提现</view>
+    </block>
+
+    <view class="empty err" wx:if="{{loadError}}">{{loadError}}</view>
+  </block>
+</view>

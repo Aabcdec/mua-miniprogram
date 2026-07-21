@@ -1,0 +1,43 @@
+<view class="page">
+  <view class="hero">
+    <view class="title">待派单池</view>
+    <view class="sub">共 {{list.length}} 单待处理</view>
+  </view>
+
+  <view class="item" wx:for="{{list}}" wx:key="orderId">
+    <view class="head" bindtap="goDetail" data-id="{{item.orderId}}">
+      <text class="oid">{{item.orderId}}</text>
+      <text class="tag">{{item.assignLabel}}</text>
+    </view>
+    <view class="meta" bindtap="goDetail" data-id="{{item.orderId}}">
+      订单状态 {{item.statusLabel}}
+      <text wx:if="{{item.assignedMuaId}}"> · 已指定 {{item.assignedMuaId}}</text>
+    </view>
+    <view class="btns">
+      <button
+        wx:if="{{isBoss && item.canAssign}}"
+        size="mini"
+        class="btn"
+        data-id="{{item.orderId}}"
+        catchtap="onAssign"
+      >指派成员</button>
+      <button
+        wx:if="{{!isBoss && item.canGrab}}"
+        size="mini"
+        class="btn accent"
+        data-id="{{item.orderId}}"
+        catchtap="onGrab"
+      >抢单</button>
+      <button
+        wx:if="{{isBoss && item.canGrab}}"
+        size="mini"
+        class="btn accent"
+        data-id="{{item.orderId}}"
+        catchtap="onGrab"
+      >抢单</button>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!list.length && !loadError}}">暂无待派订单</view>
+  <view class="empty err" wx:if="{{loadError}}">{{loadError}}</view>
+</view>

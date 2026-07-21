@@ -25,9 +25,10 @@
   </view>
 
   <block wx:if="{{isToday}}">
-    <view class="status-banner" wx:if="{{packingReady}}">已准备就绪 · 可以出发</view>
+    <view class="status-banner done" wx:if="{{packingStatus === 'day_done'}}">今日服务已全部完成</view>
+    <view class="status-banner" wx:elif="{{packingReady}}">已准备就绪 · 可以出发</view>
     <view class="status-banner warn" wx:elif="{{packingStatus === 'missed'}}">异常出发（未核验）</view>
-    <view class="pack-entry" bindtap="goPacking">
+    <view class="pack-entry" wx:if="{{packingStatus !== 'day_done'}}" bindtap="goPacking">
       <view class="pack-entry-main">
         <text class="pack-emoji">🧳</text>
         <text class="pack-text">开始打包（今日共需 {{totalItems}} 件）</text>
@@ -59,12 +60,19 @@
   <block wx:else>
     <view class="section-title">{{selectedDate}} 预约（{{dayAppointments.length}}单）</view>
     <view class="day-slots" wx:if="{{dayAppointments.length}}">
-      <view class="slot-card {{item.cls}}" wx:for="{{dayAppointments}}" wx:key="timeRange">
+      <view
+        class="slot-card {{item.cls}}"
+        wx:for="{{dayAppointments}}"
+        wx:key="orderId"
+        data-id="{{item.orderId}}"
+        bindtap="goOrderDetail"
+      >
         <view class="slot-time">{{item.timeRange}}</view>
         <view class="slot-main">
           <view class="slot-title">{{item.title}}</view>
           <view class="slot-sub" wx:if="{{item.sub}}">{{item.sub}}</view>
         </view>
+        <view class="slot-arrow">›</view>
       </view>
     </view>
     <view class="empty" wx:else>该日暂无预约</view>
@@ -74,10 +82,25 @@
   <block wx:if="{{isToday}}">
     <view class="section-title" style="margin-top:32rpx">今日执行订单（{{orders.length}}单）</view>
     <view class="timeline" wx:if="{{orders.length}}">
-      <view class="order-card" wx:for="{{orders}}" wx:key="orderId">
+      <view
+        class="order-card"
+        wx:for="{{orders}}"
+        wx:key="orderId"
+        data-id="{{item.orderId}}"
+        bindtap="goOrderDetail"
+      >
         <view class="order-seq">第{{item.orderSeq}}单 · {{item.serviceTime || '--:--'}}</view>
         <view class="order-title">{{item.makeupName}} · {{item.customerName}}</view>
         <view class="order-addr">{{item.address}}</view>
+        <button
+          wx:if="{{!item.completed}}"
+          class="complete-btn"
+          size="mini"
+          data-id="{{item.orderId}}"
+          loading="{{item.completing}}"
+          catchtap="onCompleteOrder"
+        >服务完成</button>
+        <view class="done-tag" wx:else>已完成 · 核销码 {{item.verifyCode || '--'}}</view>
       </view>
     </view>
     <view class="empty" wx:elif="{{loadError}}">{{loadError}}</view>

@@ -1,11 +1,18 @@
 {
   "pages": [
     "pages/workbench/index",
-    "pages/packing/prep",
+    "pages/team/overview",
     "pages/mine/index",
+    "pages/packing/prep",
     "pages/boxes/index",
     "pages/poster/index",
-    "pages/schedule/settings"
+    "pages/schedule/settings",
+    "pages/team/members",
+    "pages/team/dispatch",
+    "pages/wallet/index",
+    "pages/evaluation/complaints",
+    "pages/evaluation/portfolio",
+    "pages/order/detail"
   ],
   "window": {
     "navigationBarTitleText": "妆备打包",
@@ -24,6 +31,12 @@
         "text": "今日",
         "iconPath": "assets/tab-work.png",
         "selectedIconPath": "assets/tab-work-active.png"
+      },
+      {
+        "pagePath": "pages/team/overview",
+        "text": "团队",
+        "iconPath": "assets/tab-team.png",
+        "selectedIconPath": "assets/tab-team-active.png"
       },
       {
         "pagePath": "pages/mine/index",
