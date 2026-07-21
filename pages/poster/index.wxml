@@ -1,0 +1,27 @@
+<view class="page">
+  <view class="themes">
+    <view
+      class="theme {{theme === item.id ? 'on' : ''}}"
+      wx:for="{{themes}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="switchTheme"
+    >{{item.name}}</view>
+  </view>
+
+  <view class="preview-wrap">
+    <canvas
+      type="2d"
+      id="posterCanvas"
+      class="canvas"
+      style="width: {{canvasW}}px; height: {{canvasH}}px;"
+    ></canvas>
+  </view>
+
+  <view class="url" wx:if="{{bookingUrl}}">{{bookingUrl}}</view>
+
+  <view class="actions">
+    <button class="btn" bindtap="saveAlbum">保存到相册</button>
+    <button class="btn ghost" open-type="share">分享给微信好友</button>
+  </view>
+</view>

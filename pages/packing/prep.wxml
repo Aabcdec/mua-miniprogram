@@ -1,0 +1,75 @@
+<view class="page">
+  <view class="zone-bar" wx:if="{{zones.length}}">
+    <view class="zone-chip" wx:for="{{zones}}" wx:key="zoneLabel">📍 {{item.zoneLabel}}</view>
+  </view>
+
+  <view class="scene-tip" wx:if="{{sceneType === 'mobile'}}">移动模式 · 已按随身/主箱拆分</view>
+  <view class="scene-tip fixed" wx:else>驻点模式 · 含新娘妆时饰品箱也会出现</view>
+
+  <view class="top-tools">
+    <view class="progress">核验进度 {{verifyDone}}/{{verifyTotal}}</view>
+    <view class="overview {{overview ? 'on' : ''}}" bindtap="toggleOverview">📋 {{overview ? '分箱视图' : '总览模式'}}</view>
+  </view>
+
+  <scroll-view scroll-x class="tabs" wx:if="{{!overview}}">
+    <view
+      class="tab {{activeBoxId === item.boxId ? 'on' : ''}}"
+      wx:for="{{boxList}}"
+      wx:key="boxId"
+      data-id="{{item.boxId}}"
+      bindtap="switchBox"
+    >
+      {{item.boxIcon}} {{item.boxName}}
+      <text class="ok" wx:if="{{item.isVerified}}">✓</text>
+    </view>
+  </scroll-view>
+
+  <view class="toolbar">
+    <text class="count">本箱 {{visibleItems.length}} 件</text>
+    <text class="select-all" bindtap="toggleSelectAll">一键全选</text>
+  </view>
+
+  <scroll-view scroll-y class="list">
+    <view
+      class="item {{item.checked ? 'checked' : ''}}"
+      wx:for="{{visibleItems}}"
+      wx:key="itemId"
+      data-id="{{item.itemId}}"
+      bindtap="toggleItem"
+      bindlongpress="moveItem"
+    >
+      <view class="item-main">
+        <view class="item-name">{{item.itemName}}</view>
+        <view class="item-meta">
+          <text class="freq {{item.is_unique ? 'unique' : ''}}">{{item.occurrenceCount === 1 ? '仅1次' : 'x' + item.occurrenceCount + '次'}}</text>
+          <text class="tag red" wx:if="{{item.is_unique}}">[{{item.uniqueOrderRef}}]</text>
+          <text class="tag green" wx:if="{{item.is_common}}">✓ 通用</text>
+          <text class="tag zone" wx:if="{{overview}}">{{item.assignedBoxIcon}}{{item.assignedBoxName}}</text>
+        </view>
+        <view class="hint" wx:if="{{!overview}}">长按切换到下一箱</view>
+      </view>
+      <view class="checkbox {{item.checked ? 'on' : ''}}">{{item.checked ? '✓' : ''}}</view>
+    </view>
+    <view class="empty" wx:if="{{!visibleItems.length}}">该箱暂无物品</view>
+  </scroll-view>
+
+  <view class="footer safe-bottom">
+    <button class="btn ghost" bindtap="onMissing">📝 缺货</button>
+    <button
+      class="btn primary {{canDepart ? '' : 'disabled'}}"
+      bindtap="onConfirm"
+    >
+      {{footerText}}
+    </button>
+  </view>
+
+  <verify-modal
+    visible="{{verifyVisible}}"
+    box-list="{{boxList}}"
+    date="{{date}}"
+    bind:progress="onVerifyProgress"
+    bind:success="onVerifySuccess"
+    bind:skip="onVerifySkip"
+    bind:close="onVerifyClose"
+  />
+</view>

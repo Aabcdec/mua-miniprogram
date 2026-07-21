@@ -1,0 +1,23 @@
+<view class="page">
+  <view class="summary">已绑定 {{boxes.length}} 个箱子（上限 10）</view>
+
+  <view class="card" wx:for="{{boxes}}" wx:key="boxId">
+    <view class="row">
+      <text class="icon">{{item.boxIcon || '🧳'}}</text>
+      <view class="main">
+        <view class="name">{{item.boxName}}</view>
+        <view class="meta">{{item.boxCapacity}} · {{item.defaultPurpose || '未设用途'}}</view>
+        <view class="nfc {{item.nfcUid ? 'on' : ''}}">NFC {{item.nfcUid ? '已绑定' : '未绑定'}}</view>
+        <view class="meta" wx:if="{{item.lastUsedDate}}">上次使用 {{item.lastUsedDate}}</view>
+        <view class="meta">数字码 {{item.digitalCode || '--'}}</view>
+      </view>
+    </view>
+    <view class="actions">
+      <button size="mini" bindtap="bindNfc" data-id="{{item.boxId}}">绑定NFC</button>
+      <button size="mini" bindtap="bindQr" data-id="{{item.boxId}}">绑扫码</button>
+      <button size="mini" type="warn" bindtap="onDelete" data-id="{{item.boxId}}">删除</button>
+    </view>
+  </view>
+
+  <button class="add" bindtap="onAdd">+ 添加新箱子</button>
+</view>

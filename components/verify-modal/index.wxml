@@ -1,0 +1,50 @@
+<view class="mask" wx:if="{{visible}}" catchtouchmove="noop">
+  <view class="dialog">
+    <view class="title">请依次核验今日箱子</view>
+    <view class="sub">📍 进度 {{done}}/{{total}} · 当前：{{currentBox.boxIcon}}{{currentBox.boxName}}</view>
+
+    <view class="box-steps">
+      <view class="step {{item.isVerified ? 'done' : ''}} {{item.boxId === currentBox.boxId ? 'cur' : ''}}"
+        wx:for="{{pendingBoxes}}" wx:key="boxId">
+        {{item.boxIcon}} {{item.boxName}} {{item.isVerified ? '✓' : ''}}
+      </view>
+    </view>
+
+    <view class="input-panel" wx:if="{{mode === 'digital'}}">
+      <view class="label">输入「{{currentBox.boxName}}」数字码</view>
+      <input class="input" type="number" maxlength="8" focus value="{{digitalCode}}" bindinput="onDigitalInput" placeholder="见箱子贴纸" />
+      <button class="btn" bindtap="submitDigital">确认本箱</button>
+      <view class="link" bindtap="backScan">返回</view>
+    </view>
+
+    <view class="input-panel" wx:if="{{mode === 'manual'}}">
+      <view class="label">手动标记已携带</view>
+      <view class="hint">输入绑定手机号后四位（种子账号 0001）</view>
+      <input class="input" type="number" maxlength="4" focus value="{{phoneTail}}" bindinput="onPhoneInput" />
+      <button class="btn warn" bindtap="submitManual">标记本箱已携带</button>
+      <view class="link" bindtap="backScan">返回</view>
+    </view>
+
+    <view class="input-panel" wx:if="{{mode === 'skip'}}">
+      <view class="label">强制跳过未核验箱子</view>
+      <view class="hint">将通知客户饰品箱可能未带 · 密码默认 2468</view>
+      <input class="input" password maxlength="16" focus value="{{skipPwd}}" bindinput="onSkipInput" />
+      <button class="btn warn" bindtap="submitSkip">确认强制出发</button>
+      <view class="link" bindtap="backScan">返回</view>
+    </view>
+
+    <view class="actions" wx:if="{{mode === 'scan'}}">
+      <button class="btn" bindtap="onScan">扫码核验当前箱</button>
+      <button class="btn ghost" bindtap="showDigital">输入数字码</button>
+      <button class="btn ghost" bindtap="onNfc">NFC / 模拟</button>
+      <button class="btn ghost" bindtap="showManual">手动标记已携带</button>
+    </view>
+
+    <view class="skip-wrap" wx:if="{{mode === 'scan'}}">
+      <view class="skip" bindtap="showSkip">未带齐箱子？强制出发…</view>
+    </view>
+
+    <button class="btn" wx:if="{{allVerified && mode === 'scan'}}" bindtap="onAllDone">全部已验 · 确认出发</button>
+    <view class="close" bindtap="onClose">取消</view>
+  </view>
+</view>

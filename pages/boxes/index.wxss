@@ -1,0 +1,22 @@
+.page { padding: 24rpx 28rpx 60rpx; background: #f5f5f5; min-height: 100vh; }
+.summary { font-size: 26rpx; color: #666; margin-bottom: 20rpx; }
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+.row { display: flex; }
+.icon { font-size: 48rpx; margin-right: 16rpx; }
+.main { flex: 1; }
+.name { font-size: 32rpx; font-weight: 600; }
+.meta { font-size: 22rpx; color: #888; margin-top: 6rpx; }
+.nfc { font-size: 22rpx; margin-top: 8rpx; color: #b45309; }
+.nfc.on { color: #15803d; }
+.actions { display: flex; gap: 12rpx; margin-top: 20rpx; }
+.add {
+  margin-top: 24rpx;
+  background: #1a1a1a;
+  color: #fff;
+  border-radius: 16rpx;
+}

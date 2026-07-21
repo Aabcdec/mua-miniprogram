@@ -1,0 +1,100 @@
+<view class="page">
+  <view class="header">
+    <view class="who">
+      <view class="name">{{muaName || '化妆师'}}</view>
+    </view>
+    <view class="bell-wrap" bindtap="openBell">
+      <text class="bell">🔔</text>
+      <view class="badge" wx:if="{{unreadCount > 0}}">+{{unreadCount}}</view>
+    </view>
+    <view class="mute {{muted ? 'on' : ''}}" bindtap="toggleMute">{{muted ? '已静音' : '开声音'}}</view>
+  </view>
+
+  <view class="week-nav">
+    <view class="arrow {{canPrevWeek ? '' : 'disabled'}}" bindtap="prevWeek">‹</view>
+    <view class="week-mid">
+      <view class="week-title">{{weekLabel}}（{{weekRangeText}}）</view>
+      <view class="jump-today" bindtap="jumpToday">📅 跳转今天</view>
+    </view>
+    <view class="arrow {{canNextWeek ? '' : 'disabled'}}" bindtap="nextWeek">›</view>
+  </view>
+
+  <view class="mode-tabs">
+    <view class="tab {{viewMode === 'day' ? 'on' : ''}}" data-mode="day" bindtap="switchMode">日视图</view>
+    <view class="tab {{viewMode === 'week' ? 'on' : ''}}" data-mode="week" bindtap="switchMode">周视图</view>
+  </view>
+
+  <block wx:if="{{isToday}}">
+    <view class="status-banner" wx:if="{{packingReady}}">已准备就绪 · 可以出发</view>
+    <view class="status-banner warn" wx:elif="{{packingStatus === 'missed'}}">异常出发（未核验）</view>
+    <view class="pack-entry" bindtap="goPacking">
+      <view class="pack-entry-main">
+        <text class="pack-emoji">🧳</text>
+        <text class="pack-text">开始打包（今日共需 {{totalItems}} 件）</text>
+      </view>
+      <view class="badge-dot" wx:if="{{hasUnconfirmed}}"></view>
+    </view>
+  </block>
+
+  <!-- 周视图 -->
+  <block wx:if="{{viewMode === 'week'}}">
+    <view class="section-title">档期概览 · 点击日期查看预约</view>
+    <view class="week-grid">
+      <view
+        class="week-cell {{item.flash ? 'flash' : ''}} {{item.isRestDay ? 'rest' : ''}} {{item.active ? 'active' : ''}}"
+        wx:for="{{scheduleDays}}"
+        wx:key="date"
+        data-date="{{item.date}}"
+        bindtap="onTapWeekDay"
+      >
+        <view class="wc-dow">{{item.dayOfWeek}}</view>
+        <view class="wc-day">{{item.date.slice(8)}}</view>
+        <view class="wc-tag" wx:if="{{item.tag}}">{{item.tag}}</view>
+        <view class="wc-orders">{{item.orderText}}</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 日视图：只显示该日真实预约，不混入「今日执行」 -->
+  <block wx:else>
+    <view class="section-title">{{selectedDate}} 预约（{{dayAppointments.length}}单）</view>
+    <view class="day-slots" wx:if="{{dayAppointments.length}}">
+      <view class="slot-card {{item.cls}}" wx:for="{{dayAppointments}}" wx:key="timeRange">
+        <view class="slot-time">{{item.timeRange}}</view>
+        <view class="slot-main">
+          <view class="slot-title">{{item.title}}</view>
+          <view class="slot-sub" wx:if="{{item.sub}}">{{item.sub}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="empty" wx:else>该日暂无预约</view>
+  </block>
+
+  <!-- 今日执行订单：仅在「今天」展示，避免和明天预约串台 -->
+  <block wx:if="{{isToday}}">
+    <view class="section-title" style="margin-top:32rpx">今日执行订单（{{orders.length}}单）</view>
+    <view class="timeline" wx:if="{{orders.length}}">
+      <view class="order-card" wx:for="{{orders}}" wx:key="orderId">
+        <view class="order-seq">第{{item.orderSeq}}单 · {{item.serviceTime || '--:--'}}</view>
+        <view class="order-title">{{item.makeupName}} · {{item.customerName}}</view>
+        <view class="order-addr">{{item.address}}</view>
+      </view>
+    </view>
+    <view class="empty" wx:elif="{{loadError}}">{{loadError}}</view>
+    <view class="empty" wx:else>今日暂无订单</view>
+  </block>
+
+  <view class="lock-entry" bindtap="goScheduleSettings">时段锁定 / 休息日 → 我的·日程管理</view>
+  <view class="meta">连接：{{wsStatus}}</view>
+
+  <view class="mask" wx:if="{{bellOpen}}" bindtap="closeBell"></view>
+  <view class="sheet {{bellOpen ? 'show' : ''}}">
+    <view class="sheet-title">新订单提醒</view>
+    <view class="new-item" wx:for="{{newOrders}}" wx:key="orderId" data-id="{{item.orderId}}" bindtap="onTapNewOrder">
+      <view class="new-name">{{item.customerName}} · {{item.templateName}}</view>
+      <view class="new-time">{{item.bookingDate}} {{item.bookingTime}}</view>
+    </view>
+    <view class="empty" wx:if="{{!newOrders.length}}">暂无未读新订单</view>
+    <button class="sheet-btn" bindtap="markAllRead">全部标为已读</button>
+  </view>
+</view>

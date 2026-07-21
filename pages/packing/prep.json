@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "打包准备间",
+  "usingComponents": {
+    "verify-modal": "/components/verify-modal/index"
+  }
+}

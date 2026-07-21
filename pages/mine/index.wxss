@@ -1,0 +1,27 @@
+.page {
+  padding: 32rpx;
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+.profile {
+  background: #1a1a1a;
+  color: #fff;
+  border-radius: 24rpx;
+  padding: 40rpx 32rpx;
+  margin-bottom: 40rpx;
+}
+.name { font-size: 40rpx; font-weight: 700; }
+.sub { margin-top: 8rpx; font-size: 24rpx; color: #bbb; }
+.section-title { font-size: 26rpx; color: #888; margin-bottom: 16rpx; }
+.tool {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+}
+.emoji { font-size: 44rpx; margin-right: 20rpx; }
+.tool-main { flex: 1; }
+.tool-title { font-size: 30rpx; font-weight: 600; }
+.tool-desc { font-size: 22rpx; color: #999; margin-top: 6rpx; }
+.arrow { font-size: 40rpx; color: #ccc; }

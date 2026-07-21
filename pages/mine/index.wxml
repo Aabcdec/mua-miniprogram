@@ -1,0 +1,32 @@
+<view class="page">
+  <view class="profile">
+    <view class="name">林小妆</view>
+    <view class="sub">化妆师 · {{muaId}}</view>
+  </view>
+
+  <view class="section-title">核心工具区</view>
+  <view class="tool" bindtap="goPoster">
+    <text class="emoji">📱</text>
+    <view class="tool-main">
+      <view class="tool-title">获取预约海报</view>
+      <view class="tool-desc">专属二维码 · 三套风格 · 保存分享</view>
+    </view>
+    <text class="arrow">›</text>
+  </view>
+  <view class="tool" bindtap="goBoxes" style="margin-top:16rpx">
+    <text class="emoji">🧳</text>
+    <view class="tool-main">
+      <view class="tool-title">我的化妆箱</view>
+      <view class="tool-desc">多箱绑定 · NFC / 扫码管理</view>
+    </view>
+    <text class="arrow">›</text>
+  </view>
+  <view class="tool" bindtap="goSchedule" style="margin-top:16rpx">
+    <text class="emoji">📅</text>
+    <view class="tool-main">
+      <view class="tool-title">日程管理</view>
+      <view class="tool-desc">上限 · 预约窗口 · 休息日 · 时段锁定</view>
+    </view>
+    <text class="arrow">›</text>
+  </view>
+</view>

@@ -1,0 +1,59 @@
+<view class="page">
+  <view class="section">
+    <view class="label">时段锁定</view>
+    <view class="tip">选择日期后，对空闲时段点击「锁定」；已锁定可「解锁」。看板仅查看预约，不再长按锁定。</view>
+    <picker mode="date" value="{{lockDate}}" bindchange="onLockDateChange">
+      <view class="date-pick">锁定日期：{{lockDate}} ▾</view>
+    </picker>
+    <view class="slot-row" wx:for="{{lockSlots}}" wx:key="time">
+      <view class="slot-info {{item.cls}}">
+        <view class="t">{{item.timeRange || item.time}}</view>
+        <view class="n">{{item.title}}</view>
+      </view>
+      <view
+        wx:if="{{item.action}}"
+        class="act"
+        data-action="{{item.action}}"
+        data-time="{{item.time}}"
+        data-end="{{item.endTime}}"
+        bindtap="onSlotAction"
+      >{{item.actionText}}</view>
+    </view>
+    <view class="empty" wx:if="{{!lockSlots.length}}">该日无可管理时段（休息日或超出窗口）</view>
+    <button class="mini-btn ghost" size="mini" bindtap="markDayRest" style="margin-top:16rpx">设为全天休息</button>
+  </view>
+
+  <view class="section">
+    <view class="label">每日最大接单量</view>
+    <slider min="1" max="10" step="1" value="{{dailyMaxOrders}}" show-value bindchange="onMaxChange" activeColor="#1a1a1a" />
+    <view class="tip">达到上限后 H5 显示「约满」，小程序显示 🈵</view>
+  </view>
+
+  <view class="section">
+    <view class="label">提前预约窗口</view>
+    <view class="chips">
+      <view
+        class="chip {{advanceBookingDays === item ? 'on' : ''}}"
+        wx:for="{{advanceOptions}}"
+        wx:key="*this"
+        data-days="{{item}}"
+        bindtap="pickAdvance"
+      >未来 {{item}} 天</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="label">休息日设置</view>
+    <view class="rest-row">
+      <input class="input" placeholder="YYYY-MM-DD" value="{{restDateInput}}" bindinput="onRestInput" />
+      <button class="mini-btn" size="mini" bindtap="addRest">添加</button>
+    </view>
+    <view class="rest-item" wx:for="{{restDates}}" wx:key="*this">
+      <text>{{item}}</text>
+      <text class="link" data-date="{{item}}" bindtap="removeRest">取消</text>
+    </view>
+    <view class="tip" wx:if="{{!restDates.length}}">暂无单独休息日</view>
+  </view>
+
+  <button class="save" loading="{{saving}}" bindtap="save">保存配置</button>
+</view>
